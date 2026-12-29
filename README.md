@@ -6,6 +6,7 @@ Sivu, josta pääsee Pierupoikien omiin peleihin: https://pierupojat.fi/
 - [Kick Boxing Pixel](https://pierupojat.fi/Kickboxing/) ([repo](https://github.com/kajoster/Kickboxing))
 - [Pierushakki](https://pierupojat.fi/pierushakki/) ([repo](https://github.com/kajoster/pierushakki))
 - [Juhlapeli](https://pierupojat.fi/juhlapeli/) ([repo](https://github.com/kajoster/juhlapeli))
+- [Urheilupelit](https://pierupojat.fi/urheilupelit/) ([repo](https://github.com/kajoster/urheilupelit))
 
 Pelkkä `pierupojat.fi` ohjaa osoitteeseen `pierupojat.fi/Pelihalli/` (iso P). Ohjaus ja domain ovat repossa [kajoster.github.io](https://github.com/kajoster/kajoster.github.io), eikä tähän repoon saa laittaa omaa domainia. Vanhat osoitteet https://kajoster.github.io/Pelihalli/ ja https://kajoster.github.io/pierupeli/pelihalli/ ohjautuvat tänne.
 
