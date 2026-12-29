@@ -9,7 +9,7 @@ const puffs = (c, x, y, t, n, col, dx, dy, r = 13) => { for (let i = 0; i < n; i
 
 // --- Peli koko ruudulle ---
 // Selain poistuu koko ruudusta, kun sivu vaihtuu. Siksi kosketusnäytöllä peli avataan hallin päälle kehykseen.
-// Pelit ovat samassa osoitteessa (kajoster.github.io), joten tallennukset ovat samat kuin suoraan avattuna.
+// Pelit ovat samassa osoitteessa (pierupojat.fi), joten tallennukset ovat samat kuin suoraan avattuna.
 const isHall = u => u.origin === location.origin && [location.pathname, '/pierupeli/pelihalli/'].includes(u.pathname); // myös hallin vanha osoite
 let frame = null; const box = $('game'), videos = [...document.querySelectorAll('.cab video')];
 const goFull = () => box.requestFullscreen({navigationUI: 'hide'}).catch(() => box.classList.add('bar'));
