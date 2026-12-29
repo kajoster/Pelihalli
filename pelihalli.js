@@ -1,6 +1,6 @@
-// Lattian hahmot. Koneiden ruuduissa pyörivät videot on kuvattu oikeista peleistä. Pierupelin grafiikka tulee suoraan pelistä (../js/art.js),
+// Lattian hahmot. Koneiden ruuduissa pyörivät videot on kuvattu oikeista peleistä. Pierupelin grafiikka on kopio pelin tiedostoista js/art.js ja js/bossart.js (kansio pierupeli),
 // nyrkkeilijät Kick Boxing Pixelin sprites.js:stä (kopio: kickbox-sprites.js).
-import * as A from '../js/art.js';
+import * as A from './pierupeli/art.js';
 /* global drawFighter, DEFAULT_LOOK */
 const $ = id => document.getElementById(id), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const smooth = (a, b, x) => { x = Math.max(0, Math.min(1, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
@@ -10,14 +10,15 @@ const puffs = (c, x, y, t, n, col, dx, dy, r = 13) => { for (let i = 0; i < n; i
 // --- Peli koko ruudulle ---
 // Selain poistuu koko ruudusta, kun sivu vaihtuu. Siksi kosketusnäytöllä peli avataan hallin päälle kehykseen.
 // Pelit ovat samassa osoitteessa (kajoster.github.io), joten tallennukset ovat samat kuin suoraan avattuna.
+const isHall = u => u.origin === location.origin && [location.pathname, '/pierupeli/pelihalli/'].includes(u.pathname); // myös hallin vanha osoite
 let frame = null; const box = $('game'), videos = [...document.querySelectorAll('.cab video')];
 const goFull = () => box.requestFullscreen({navigationUI: 'hide'}).catch(() => box.classList.add('bar'));
 function openGame(url, name) {
   frame = document.createElement('iframe'); frame.src = url; frame.title = name; frame.allow = 'fullscreen; autoplay; web-share; clipboard-write; screen-wake-lock';
   frame.onload = () => { // pelin oma Pelihalliin-linkki sulkee pelin eikä avaa toista hallia sen sisään
     const w = frame?.contentWindow; if (!w) return;
-    if (w.location.pathname === location.pathname) return leave();
-    w.focus(); w.document.addEventListener('click', e => { const a = e.target.closest?.('a[href]'); if (a && a.origin === location.origin && a.pathname === location.pathname) { e.preventDefault(); leave(); } }, true);
+    if (isHall(w.location)) return leave();
+    w.focus(); w.document.addEventListener('click', e => { const a = e.target.closest?.('a[href]'); if (a && isHall(a)) { e.preventDefault(); leave(); } }, true);
   };
   box.classList.remove('bar'); box.append(frame); box.hidden = false; document.documentElement.classList.add('playing'); videos.forEach(v => v.pause());
   history.pushState({game: true}, ''); goFull();
@@ -64,3 +65,5 @@ let offer = null; const install = $('install');
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); offer = e; install.hidden = false; });
 addEventListener('appinstalled', () => { install.hidden = true; });
 install.onclick = () => { install.hidden = true; offer?.prompt(); offer = null; };
+
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
