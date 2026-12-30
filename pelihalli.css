@@ -16,8 +16,8 @@ h1{margin:0;font-weight:400;line-height:1;display:inline-grid;justify-items:cent
 #install{display:block;margin:26px auto 0;min-height:48px;padding:8px 20px;font:21px/1 var(--marker);color:var(--ink);background:#6cc24a;border:4px solid var(--ink);border-radius:14px 18px 13px 19px;cursor:pointer}
 #install:active{transform:translateY(2px)}#install:focus-visible{outline:5px solid #fff;outline-offset:3px}#install[hidden]{display:none}
 
-main{display:grid;grid-template-columns:repeat(5,minmax(0,300px)) 180px;grid-template-areas:"fart chess party kick sport qr";justify-content:center;align-items:end;gap:0 32px;padding:0 22px;position:relative;z-index:1}
-.fart{grid-area:fart}.kick{grid-area:kick}.chess{grid-area:chess}.party{grid-area:party}.sport{grid-area:sport}aside{grid-area:qr;align-self:center}
+main{display:grid;grid-template-columns:repeat(6,minmax(0,300px)) 180px;grid-template-areas:"fart chess party kick sport escape qr";justify-content:center;align-items:end;gap:0 32px;padding:0 22px;position:relative;z-index:1}
+.fart{grid-area:fart}.kick{grid-area:kick}.chess{grid-area:chess}.party{grid-area:party}.sport{grid-area:sport}.escape{grid-area:escape}aside{grid-area:qr;align-self:center}
 
 .cab{display:grid;color:inherit;text-decoration:none;text-align:center;transition:transform .15s;-webkit-tap-highlight-color:transparent}
 .cab:hover{transform:translateY(-6px)}.cab:active{transform:translateY(2px)}
@@ -83,6 +83,16 @@ main{display:grid;grid-template-columns:repeat(5,minmax(0,300px)) 180px;grid-tem
 .sport .dots{background:#2059cc;box-shadow:0 0 0 4px #17201b,30px -5px 0 0 #ffd21f,30px -5px 0 4px #17201b}
 .sport .front{color:#fff;font-size:21px;padding:16px 18px 44px;border-bottom-width:5px;background:linear-gradient(#fff,#fff) 0 calc(100% - 24px)/100% 5px no-repeat,repeating-linear-gradient(90deg,#1f7a3d 0 32px,#26874a 32px 64px)}
 
+/* Koulukone: liitutaulu ja punaiset silmät */
+.escape>*{border:solid #14122a;border-width:0 5px}
+.escape .top{font:clamp(24px,7vw,34px)/1 Lilita,"Arial Black",sans-serif;color:#fff;background:#1f4a3a;border:5px solid #8a5a36;border-radius:10px 10px 0 0;padding:13px 4px 12px;margin:0 -9px;box-shadow:0 0 0 4px #14122a;z-index:1}.escape .top i{font-style:normal;color:#ff5a5a}
+.escape .bezel{background:#2b2850;padding:15px 17px}.escape .bezel video{border:5px solid #14122a;border-radius:6px}
+.escape .deck{background:#c98a3c;padding:13px 8px 15px;margin:0 -11px;border-width:5px;border-radius:6px;box-shadow:inset 0 -6px 0 #9a6426,inset 0 4px 0 #e6b06a;z-index:1}
+.escape .go{font:400 25px/1 Lilita,"Arial Black",sans-serif;color:#fff;background:#c22b35;border-radius:9px;padding:14px 22px 15px;box-shadow:0 0 0 4px #14122a,inset 0 -5px 0 #8a1a2c}
+.escape .stick{background:#14122a;border-radius:4px}.escape .stick::before{background:#ffd21f;border:4px solid #14122a;border-radius:50%}
+.escape .dots{border-radius:50%;background:#ff2a2a;box-shadow:0 0 0 4px #14122a,0 0 14px 6px #ff2a2a,30px 0 0 0 #ff2a2a,30px 0 0 4px #14122a,30px 0 14px 6px #ff2a2a}
+.escape .front{color:#fff;font-size:21px;padding:16px 18px 44px;border-bottom-width:5px;background:repeating-linear-gradient(90deg,#14122a 0 3px,transparent 3px 34px) 0 100%/100% 26px no-repeat,linear-gradient(#4a78a8,#4a78a8) 0 100%/100% 26px no-repeat,#2b2850}
+
 aside{background:#fff;border:4px solid var(--ink);border-radius:9px 13px 8px 12px;padding:10px 10px 12px;text-align:center;transform:rotate(-1.5deg);box-shadow:5px 6px 0 #20306b33}
 aside img{display:block;width:100%;height:auto}aside p{margin:4px 0 0;line-height:1.2}aside b{display:block;font:20px/1.15 var(--marker);color:#c935b5;margin-bottom:3px}
 
@@ -90,7 +100,7 @@ aside img{display:block;width:100%;height:auto}aside p{margin:4px 0 0;line-heigh
 .floor{flex:1;margin-top:-34px;padding-top:34px;border-top:6px solid var(--ink);background:conic-gradient(#1b8fe0 25%,#e9f6ff 0 50%,#1b8fe0 0 75%,#e9f6ff 0) 50% 0/112px 64px;display:flex;justify-content:center}
 .floor canvas{display:block;width:min(100%,600px);height:auto;align-self:start}
 
-@media(max-width:1700px){main{grid-template-columns:repeat(3,minmax(0,340px));grid-template-areas:"fart kick chess" "party sport qr";gap:34px 40px}aside{justify-self:center;width:220px}}
+@media(max-width:2050px){main{grid-template-columns:repeat(3,minmax(0,340px));grid-template-areas:"fart kick chess" "party sport escape" "qr qr qr";gap:34px 40px}aside{justify-self:center;width:220px}}
 /* Peli hallin päällä. Palkki näkyy vain, kun koko ruudun tilasta on poistuttu */
 [hidden]{display:none!important}
 .playing{overflow:hidden;overscroll-behavior:none}
@@ -99,7 +109,7 @@ aside img{display:block;width:100%;height:auto}aside p{margin:4px 0 0;line-heigh
 #game nav{display:none;justify-content:space-between;gap:10px;padding:5px 8px;background:#ffc22e;border-bottom:4px solid var(--ink)}#game.bar nav{display:flex}
 #game button{font:17px/1 var(--marker);color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:9px 12px 8px 13px;min-height:44px;padding:4px 14px}
 
-@media(max-width:900px){main{grid-template-columns:repeat(2,minmax(0,340px));grid-template-areas:"fart kick" "chess party" "sport qr"}
+@media(max-width:900px){main{grid-template-columns:repeat(2,minmax(0,340px));grid-template-areas:"fart kick" "chess party" "sport escape" "qr qr"}
   aside{width:auto;max-width:220px}}
 @media(max-width:640px){header{padding:18px 12px 18px}main{gap:26px 20px;padding:0 14px}
   .cab .top,.cab .deck{margin-left:-6px;margin-right:-6px}.cab .bezel{padding:7px}.cab>*{border-left-width:4px!important;border-right-width:4px!important}
@@ -110,5 +120,6 @@ aside img{display:block;width:100%;height:auto}aside p{margin:4px 0 0;line-heigh
   .chess .top{gap:4px;padding:12px 2px 10px}.chess .top b{font-size:clamp(17px,5.4vw,30px);-webkit-text-stroke-width:5px}.chess .top i{font-size:clamp(9px,2.8vw,16px)}.chess .go{font-size:21px;padding:11px 14px 10px}.chess .front{font-size:18px;line-height:1.2;padding:12px 8px 40px}
   .party .top{gap:2px;padding:8px 1px 9px}.party .top i{font-size:clamp(13px,4.1vw,22px);border-radius:3px}.party .go{font-size:20px;padding:12px 14px 13px}.party .front{font-size:18px;line-height:1.2;padding:12px 8px 38px}
   .sport .top{font-size:clamp(20px,6.9vw,40px);padding:12px 0}.sport .go{font-size:25px;padding:10px 14px 12px}.sport .front{font-size:18px;line-height:1.2;padding:12px 8px 40px}
+  .escape .top{font-size:clamp(17px,5.6vw,30px);padding:12px 0}.escape .go{font-size:20px;padding:12px 14px 13px}.escape .front{font-size:18px;line-height:1.2;padding:12px 8px 38px}
   aside b{font-size:18px}aside p{font-size:18px}}
 @media(prefers-reduced-motion:reduce){.cab{transition:none}}
