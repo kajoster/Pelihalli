@@ -1,5 +1,5 @@
 // Uusin versio haetaan aina ensin netistä. Tallennettu kopio on vain sitä varten, että halli aukeaa myös ilman nettiä.
-const CACHE = 'pelihalli-3';
+const CACHE = 'pelihalli-4';
 const FILES = ['./', 'pelihalli.css', 'pelihalli.js', 'kickbox-sprites.js', 'pierupeli/art.js', 'pierupeli/bossart.js', 'manifest.webmanifest', 'icon-192.png', 'qr.svg',
   'pierupeli.jpg', 'kickboxing.jpg', 'pierushakki.jpg', 'juhlapeli.jpg', 'urheilupelit.jpg', 'escapeschool.jpg',
   'fonts/permanent-marker-latin-400-normal.woff2', 'fonts/patrick-hand-latin-400-normal.woff2', 'fonts/press-start-2p-latin-400-normal.woff2', 'fonts/lilita-one-latin-400-normal.woff2', 'fonts/jersey-15-latin-400-normal.woff2'];
