@@ -14,7 +14,7 @@ Pelkkä `pierupojat.fi` ohjaa osoitteeseen `pierupojat.fi/Pelihalli/` (iso P). O
 
 Käännösvaihetta ei ole. Kokeile omalla koneella: `python3 -m http.server` tässä kansiossa.
 
-- Koneet ovat `index.html`-tiedostossa. Koneen ruudussa pyörivä video ja kansikuva on kuvattu oikeasta pelistä.
+- Koneet ovat `index.html`-tiedostossa. Koneen ruudussa pyörivä video ja kansikuva on kuvattu oikeasta pelistä. Kun vaihdat videon tai kuvan, kasvata sen osoitteen perässä olevaa numeroa (`juhlapeli.mp4?v=2`). Muuten selain voi näyttää vanhaa muististaan.
 - Lattian hahmot piirretään pelien omalla grafiikalla. `kickbox-sprites.js` on kopio Kickboxing-repon tiedostosta `sprites.js`, ja `pierupeli/` on kopio Pierupelin tiedostoista `js/art.js` ja `js/bossart.js`.
 - Kosketusnäytöllä peli avataan hallin päälle kehykseen, jotta se saa koko ruudun. Se toimii vain, kun peli on samassa osoitteessa pierupojat.fi, joten linkit ovat muotoa `../pierupeli/`.
 - `qr.svg` on QR-koodi hallin osoitteeseen.
