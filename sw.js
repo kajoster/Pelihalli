@@ -1,7 +1,7 @@
 // Uusin versio haetaan aina ensin netistä. Tallennettu kopio on vain sitä varten, että halli aukeaa myös ilman nettiä.
-const CACHE = 'pelihalli-4';
+const CACHE = 'pelihalli-5';
 const FILES = ['./', 'pelihalli.css', 'pelihalli.js', 'kickbox-sprites.js', 'pierupeli/art.js', 'pierupeli/bossart.js', 'manifest.webmanifest', 'icon-192.png', 'qr.svg',
-  'pierupeli.jpg', 'kickboxing.jpg', 'pierushakki.jpg', 'juhlapeli.jpg', 'urheilupelit.jpg', 'escapeschool.jpg',
+  'pierupeli.jpg', 'kickboxing.jpg', 'pierushakki.jpg', 'juhlapeli.jpg', 'urheilupelit.jpg', 'escapeschool.jpg', 'imaginationbuild.jpg',
   'fonts/permanent-marker-latin-400-normal.woff2', 'fonts/patrick-hand-latin-400-normal.woff2', 'fonts/press-start-2p-latin-400-normal.woff2', 'fonts/lilita-one-latin-400-normal.woff2', 'fonts/jersey-15-latin-400-normal.woff2'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('pelihalli-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
